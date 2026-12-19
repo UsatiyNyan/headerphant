@@ -64,6 +64,7 @@ Some comparisons are missing because the other language's API doesn't allow the 
 | `filez` | C++ `fstream`, Go `bufio`, Python binary files | `read-line`, `read-all`, `write` |
 | `csv` | Go `encoding/csv`, Python `csv` | `parse`, `serialize` |
 | `socket` | Go `net`, Python `socket` | `connect`, `latency`, `throughput` |
+| `mutex` | C++ `mutex` | `lock` |
 | `thread` | C++ `thread` | `spawn-join` |
 
 ### Vectors

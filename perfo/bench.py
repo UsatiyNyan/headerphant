@@ -24,6 +24,7 @@ BENCH_IMPL = {
 	"filez": {"c": "filez", "cpp": "fstream", "go": "bufio", "python": "open"},
 	"csv": {"c": "csv", "go": "encoding/csv", "python": "csv"},
 	"socket": {"c": "socket", "go": "net", "python": "socket"},
+	"mutex": {"c": "mutex", "cpp": "mutex"},
 	"thread": {"c": "thread", "cpp": "thread"},
 }
 
@@ -108,6 +109,7 @@ def workloads(n: int):
 			"reset": ("reset", 1, n, 0),
 		},
 		"pool": {op: (op, batch, n, 0) for op in ("release", "reuse")},
+		"mutex": {"lock": ("lock", 1, n, 0)},
 		"thread": {"spawn-join": ("spawn_join", 1, total, 0)},
 
 		"filez": {

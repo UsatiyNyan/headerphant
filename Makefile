@@ -10,7 +10,7 @@ all: test potholez
 
 test: test_arena test_bloom test_csv test_fifo test_filez test_hashmap test_linkedlist \
       test_platform test_pool test_socket test_stringz test_vector \
-      test_thread
+      test_thread test_mutex
 
 bench:
 	python3 perfo/bench.py $(BENCH_ARGS)
@@ -78,6 +78,10 @@ test_thread: build/test_thread
 build/test_thread: tests/test_thread.c thread/thread.h util/platform.h | build
 	$(CC) $(CFLAGS) tests/test_thread.c -o build/test_thread -pthread
 
+test_mutex: build/test_mutex
+build/test_mutex: tests/test_mutex.c thread/mutex.h thread/thread.h util/platform.h | build
+	$(CC) $(CFLAGS) tests/test_mutex.c -o build/test_mutex -pthread
+
 # C benchmarks
 
 -include $(wildcard build/bench_*.d)
@@ -119,6 +123,9 @@ build/bench_vector: perfo/c/bench_vector.c dsa/vector.h build/bench_main.o
 build/bench_thread: perfo/c/bench_thread.c thread/thread.h build/bench_main.o
 	$(CC) $(CFLAGS) $(BENCH_FLAGS) perfo/c/bench_thread.c build/bench_main.o -o build/bench_thread -pthread
 
+build/bench_mutex: perfo/c/bench_mutex.c thread/mutex.h build/bench_main.o
+	$(CC) $(CFLAGS) $(BENCH_FLAGS) perfo/c/bench_mutex.c build/bench_main.o -o build/bench_mutex -pthread
+
 # C++ benchmarks
 
 build/bench_arena_cpp: perfo/cpp/bench_arena.cpp build/bench_main.o
@@ -149,6 +156,9 @@ build/bench_vector_cpp: perfo/cpp/bench_vector.cpp build/bench_main.o
 # thread/
 build/bench_thread_cpp: perfo/cpp/bench_thread.cpp build/bench_main.o
 	$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) perfo/cpp/bench_thread.cpp build/bench_main.o -o build/bench_thread_cpp -pthread
+
+build/bench_mutex_cpp: perfo/cpp/bench_mutex.cpp build/bench_main.o
+	$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) perfo/cpp/bench_mutex.cpp build/bench_main.o -o build/bench_mutex_cpp -pthread
 
 # Go benchmarks
 
