@@ -47,6 +47,7 @@ Below is a table showing every header, the approximate lines of code that my ref
 | `pool.h` | 110 | `easy` | a little bit of pointer maths |
 | `thread.h` | 150 | `easy` | wrapper around pthread/winapi |
 | `mutex.h` | 90 | `easy` or `medium` | wrapper or custom impl on atomics + futex |
+| `condvar.h` | 100 | `easy` or `medium` | wrapper or custom impl on atomics + futex |
 | `fifo.h` | 130 | `easy` | circular buffer with extra steps |
 | `linkedlist.h` | 250 | `easy` | grandma can do a linked list |
 | `vector.h` | 150 | `medium` | shrinking/growing |

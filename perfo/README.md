@@ -65,6 +65,7 @@ Some comparisons are missing because the other language's API doesn't allow the 
 | `csv` | Go `encoding/csv`, Python `csv` | `parse`, `serialize` |
 | `socket` | Go `net`, Python `socket` | `connect`, `latency`, `throughput` |
 | `mutex` | C++ `mutex` | `lock` |
+| `condvar` | C++ `condition_variable` | `ping-pong` |
 | `thread` | C++ `thread` | `spawn-join` |
 
 ### Vectors
