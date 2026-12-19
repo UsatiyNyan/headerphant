@@ -28,6 +28,7 @@ BENCH_IMPL = {
 	"condvar": {"c": "condvar", "cpp": "condition_variable"},
 	"mpmcqueue": {"c": "mpmcqueue", "cpp": "queue + condition_variable", "go": "chan", "python": "queue.Queue"},
 	"thread": {"c": "thread", "cpp": "thread"},
+	"waitgroup": {"c": "waitgroup", "go": "sync.WaitGroup"},
 }
 
 BENCH_LANG = {"c": "C", "cpp": "C++", "go": "Go", "python": "Python"}
@@ -115,6 +116,7 @@ def workloads(n: int):
 		"condvar": {"ping-pong": ("ping_pong", 1, n, 0)},
 		"mpmcqueue": {op: (op.replace("-", "_"), n, total, 0) for op in ("push-pop", "handoff")},
 		"thread": {"spawn-join": ("spawn_join", 1, total, 0)},
+		"waitgroup": {"add-done": ("add_done", 1, n, 0)},
 
 		"filez": {
 			op: (op.replace("-", "_"), len(BENCH_LINE), n, len(BENCH_LINE))

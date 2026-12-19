@@ -10,7 +10,7 @@ all: test potholez
 
 test: test_arena test_bloom test_csv test_fifo test_filez test_hashmap test_linkedlist \
       test_platform test_pool test_socket test_stringz test_vector \
-      test_thread test_mutex test_condvar test_mpmcqueue
+      test_thread test_mutex test_condvar test_mpmcqueue test_waitgroup
 
 bench:
 	python3 perfo/bench.py $(BENCH_ARGS)
@@ -90,6 +90,10 @@ test_mpmcqueue: build/test_mpmcqueue
 build/test_mpmcqueue: tests/test_mpmcqueue.c thread/mpmcqueue.h thread/condvar.h thread/mutex.h thread/thread.h dsa/fifo.h util/platform.h | build
 	$(CC) $(CFLAGS) tests/test_mpmcqueue.c -o build/test_mpmcqueue -pthread
 
+test_waitgroup: build/test_waitgroup
+build/test_waitgroup: tests/test_waitgroup.c thread/waitgroup.h thread/condvar.h thread/mutex.h util/platform.h thread/thread.h | build
+	$(CC) $(CFLAGS) tests/test_waitgroup.c -o build/test_waitgroup -pthread
+
 # C benchmarks
 
 -include $(wildcard build/bench_*.d)
@@ -139,6 +143,9 @@ build/bench_condvar: perfo/c/bench_condvar.c thread/condvar.h thread/mutex.h thr
 
 build/bench_mpmcqueue: perfo/c/bench_mpmcqueue.c thread/mpmcqueue.h thread/thread.h build/bench_main.o
 	$(CC) $(CFLAGS) $(BENCH_FLAGS) perfo/c/bench_mpmcqueue.c build/bench_main.o -o build/bench_mpmcqueue -pthread
+
+build/bench_waitgroup: perfo/c/bench_waitgroup.c thread/waitgroup.h build/bench_main.o
+	$(CC) $(CFLAGS) $(BENCH_FLAGS) perfo/c/bench_waitgroup.c build/bench_main.o -o build/bench_waitgroup -pthread
 
 # C++ benchmarks
 
@@ -212,3 +219,6 @@ build/bench_vector_go: go.mod perfo/go/internal/bench/bench.go perfo/go/internal
 # thread/
 build/bench_mpmcqueue_go: go.mod perfo/go/internal/bench/bench.go perfo/go/internal/bench/clock_linux.go perfo/go/mpmcqueue/bench_mpmcqueue.go | build
 	$(GO) build -o build/bench_mpmcqueue_go ./perfo/go/mpmcqueue
+
+build/bench_waitgroup_go: go.mod perfo/go/internal/bench/bench.go perfo/go/internal/bench/clock_linux.go perfo/go/waitgroup/bench_waitgroup.go | build
+	$(GO) build -o build/bench_waitgroup_go ./perfo/go/waitgroup
