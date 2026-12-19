@@ -66,6 +66,7 @@ Some comparisons are missing because the other language's API doesn't allow the 
 | `socket` | Go `net`, Python `socket` | `connect`, `latency`, `throughput` |
 | `mutex` | C++ `mutex` | `lock` |
 | `condvar` | C++ `condition_variable` | `ping-pong` |
+| `mpmcqueue` | C++ `queue` with `condition_variable`, Go channel, Python `queue.Queue` | `push-pop`, `handoff` |
 | `thread` | C++ `thread` | `spawn-join` |
 
 ### Vectors

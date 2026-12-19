@@ -26,6 +26,7 @@ BENCH_IMPL = {
 	"socket": {"c": "socket", "go": "net", "python": "socket"},
 	"mutex": {"c": "mutex", "cpp": "mutex"},
 	"condvar": {"c": "condvar", "cpp": "condition_variable"},
+	"mpmcqueue": {"c": "mpmcqueue", "cpp": "queue + condition_variable", "go": "chan", "python": "queue.Queue"},
 	"thread": {"c": "thread", "cpp": "thread"},
 }
 
@@ -112,6 +113,7 @@ def workloads(n: int):
 		"pool": {op: (op, batch, n, 0) for op in ("release", "reuse")},
 		"mutex": {"lock": ("lock", 1, n, 0)},
 		"condvar": {"ping-pong": ("ping_pong", 1, n, 0)},
+		"mpmcqueue": {op: (op.replace("-", "_"), n, total, 0) for op in ("push-pop", "handoff")},
 		"thread": {"spawn-join": ("spawn_join", 1, total, 0)},
 
 		"filez": {

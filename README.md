@@ -52,6 +52,7 @@ Below is a table showing every header, the approximate lines of code that my ref
 | `linkedlist.h` | 250 | `easy` | grandma can do a linked list |
 | `vector.h` | 150 | `medium` | shrinking/growing |
 | `bloom.h` | 130 | `medium` | bit operations and kinda odd probability maths |
+| `mpmcqueue.h` | 160 | `medium` | easy to deadlock and hang thyself |
 | `filez.h` | 240 | `medium*` | dynamic reading of lines, file pointers |
 | `csv.h` | 200 | `med-hard^` | quote parsing, string tokenisation |
 | `hashmap.h` | 210 | `hard` | hash collisions |
