@@ -54,6 +54,7 @@ Below is a table showing every header, the approximate lines of code that my ref
 | `vector.h` | 150 | `medium` | shrinking/growing |
 | `bloom.h` | 130 | `medium` | bit operations and kinda odd probability maths |
 | `mpmcqueue.h` | 160 | `medium` | easy to deadlock and hang thyself |
+| `threadpool.h` | 150 | `medium` or `hard` | depends on correctness of `mpmcq` and `waitgroup`, harder with intrusive linked list |
 | `filez.h` | 240 | `medium*` | dynamic reading of lines, file pointers |
 | `csv.h` | 200 | `med-hard^` | quote parsing, string tokenisation |
 | `hashmap.h` | 210 | `hard` | hash collisions |

@@ -68,6 +68,7 @@ Some comparisons are missing because the other language's API doesn't allow the 
 | `condvar` | C++ `condition_variable` | `ping-pong` |
 | `mpmcqueue` | C++ `queue` with `condition_variable`, Go channel, Python `queue.Queue` | `push-pop`, `handoff` |
 | `thread` | C++ `thread` | `spawn-join` |
+| `threadpool` | C++ `async`, Python `ThreadPoolExecutor` | `submit-wait` |
 | `waitgroup` | Go `sync.WaitGroup` | `add-done` |
 
 ### Vectors

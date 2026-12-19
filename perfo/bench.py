@@ -28,6 +28,7 @@ BENCH_IMPL = {
 	"condvar": {"c": "condvar", "cpp": "condition_variable"},
 	"mpmcqueue": {"c": "mpmcqueue", "cpp": "queue + condition_variable", "go": "chan", "python": "queue.Queue"},
 	"thread": {"c": "thread", "cpp": "thread"},
+	"threadpool": {"c": "threadpool", "cpp": "async", "python": "ThreadPoolExecutor"},
 	"waitgroup": {"c": "waitgroup", "go": "sync.WaitGroup"},
 }
 
@@ -55,8 +56,9 @@ BENCH_WORD_BYTES = 8
 BENCH_DEFAULT_COUNT = 16384
 BENCH_SOCKET_COUNT = 256
 BENCH_THREAD_COUNT = 1024
-BENCH_HEADER_COUNT = {"socket": BENCH_SOCKET_COUNT, "thread": BENCH_THREAD_COUNT}
+BENCH_HEADER_COUNT = {"socket": BENCH_SOCKET_COUNT, "thread": BENCH_THREAD_COUNT, "threadpool": BENCH_THREAD_COUNT}
 BENCH_WARMUP_ROUNDS = 4
+BENCH_POOL_WORKERS = 4
 
 BENCH_MIB = 1 << 20
 BENCH_NS = 1_000_000_000
@@ -116,6 +118,7 @@ def workloads(n: int):
 		"condvar": {"ping-pong": ("ping_pong", 1, n, 0)},
 		"mpmcqueue": {op: (op.replace("-", "_"), n, total, 0) for op in ("push-pop", "handoff")},
 		"thread": {"spawn-join": ("spawn_join", 1, total, 0)},
+		"threadpool": {"submit-wait": ("submit_wait", BENCH_POOL_WORKERS, total, 0)},
 		"waitgroup": {"add-done": ("add_done", 1, n, 0)},
 
 		"filez": {

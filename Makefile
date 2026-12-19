@@ -10,7 +10,7 @@ all: test potholez
 
 test: test_arena test_bloom test_csv test_fifo test_filez test_hashmap test_linkedlist \
       test_platform test_pool test_socket test_stringz test_vector \
-      test_thread test_mutex test_condvar test_mpmcqueue test_waitgroup
+      test_thread test_mutex test_condvar test_mpmcqueue test_waitgroup test_threadpool
 
 bench:
 	python3 perfo/bench.py $(BENCH_ARGS)
@@ -94,6 +94,10 @@ test_waitgroup: build/test_waitgroup
 build/test_waitgroup: tests/test_waitgroup.c thread/waitgroup.h thread/condvar.h thread/mutex.h util/platform.h thread/thread.h | build
 	$(CC) $(CFLAGS) tests/test_waitgroup.c -o build/test_waitgroup -pthread
 
+test_threadpool: build/test_threadpool
+build/test_threadpool: tests/test_threadpool.c thread/threadpool.h thread/mpmcqueue.h thread/condvar.h thread/mutex.h thread/thread.h dsa/fifo.h util/platform.h thread/waitgroup.h | build
+	$(CC) $(CFLAGS) tests/test_threadpool.c -o build/test_threadpool -pthread
+
 # C benchmarks
 
 -include $(wildcard build/bench_*.d)
@@ -147,6 +151,9 @@ build/bench_mpmcqueue: perfo/c/bench_mpmcqueue.c thread/mpmcqueue.h thread/threa
 build/bench_waitgroup: perfo/c/bench_waitgroup.c thread/waitgroup.h build/bench_main.o
 	$(CC) $(CFLAGS) $(BENCH_FLAGS) perfo/c/bench_waitgroup.c build/bench_main.o -o build/bench_waitgroup -pthread
 
+build/bench_threadpool: perfo/c/bench_threadpool.c thread/threadpool.h thread/waitgroup.h build/bench_main.o
+	$(CC) $(CFLAGS) $(BENCH_FLAGS) perfo/c/bench_threadpool.c build/bench_main.o -o build/bench_threadpool -pthread
+
 # C++ benchmarks
 
 build/bench_arena_cpp: perfo/cpp/bench_arena.cpp build/bench_main.o
@@ -186,6 +193,9 @@ build/bench_condvar_cpp: perfo/cpp/bench_condvar.cpp build/bench_main.o
 
 build/bench_mpmcqueue_cpp: perfo/cpp/bench_mpmcqueue.cpp build/bench_main.o
 	$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) perfo/cpp/bench_mpmcqueue.cpp build/bench_main.o -o build/bench_mpmcqueue_cpp -pthread
+
+build/bench_threadpool_cpp: perfo/cpp/bench_threadpool.cpp build/bench_main.o
+	$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) perfo/cpp/bench_threadpool.cpp build/bench_main.o -o build/bench_threadpool_cpp -pthread
 
 # Go benchmarks
 
