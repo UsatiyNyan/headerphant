@@ -24,6 +24,7 @@ BENCH_IMPL = {
 	"filez": {"c": "filez", "cpp": "fstream", "go": "bufio", "python": "open"},
 	"csv": {"c": "csv", "go": "encoding/csv", "python": "csv"},
 	"socket": {"c": "socket", "go": "net", "python": "socket"},
+	"thread": {"c": "thread", "cpp": "thread"},
 }
 
 BENCH_LANG = {"c": "C", "cpp": "C++", "go": "Go", "python": "Python"}
@@ -49,6 +50,8 @@ BENCH_WORD_BYTES = 8
 
 BENCH_DEFAULT_COUNT = 16384
 BENCH_SOCKET_COUNT = 256
+BENCH_THREAD_COUNT = 1024
+BENCH_HEADER_COUNT = {"socket": BENCH_SOCKET_COUNT, "thread": BENCH_THREAD_COUNT}
 BENCH_WARMUP_ROUNDS = 4
 
 BENCH_MIB = 1 << 20
@@ -105,6 +108,7 @@ def workloads(n: int):
 			"reset": ("reset", 1, n, 0),
 		},
 		"pool": {op: (op, batch, n, 0) for op in ("release", "reuse")},
+		"thread": {"spawn-join": ("spawn_join", 1, total, 0)},
 
 		"filez": {
 			op: (op.replace("-", "_"), len(BENCH_LINE), n, len(BENCH_LINE))
@@ -122,7 +126,7 @@ def workloads(n: int):
 
 def selected_operations(args):
 	for header in args.header or BENCH_IMPL:
-		count = args.count or (BENCH_SOCKET_COUNT if header == "socket" else BENCH_DEFAULT_COUNT)
+		count = args.count or BENCH_HEADER_COUNT.get(header, BENCH_DEFAULT_COUNT)
 
 		for op, workload in workloads(count)[header].items():
 			if args.operation and op not in args.operation:

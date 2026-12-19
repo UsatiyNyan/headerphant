@@ -1,4 +1,4 @@
-CFLAGS = -std=gnu11 -Wall -Wextra -Wno-unused-parameter -pedantic -g -Idsa -Iutil -Inet
+CFLAGS = -std=gnu11 -Wall -Wextra -Wno-unused-parameter -pedantic -g -Idsa -Iutil -Inet -Ithread
 CXXSTD = -std=c++17
 CXXFLAGS = $(CXXSTD) -Wall -Wextra -pedantic -g
 BENCH_FLAGS = -O2 -Iperfo/c -MMD -MP
@@ -9,7 +9,8 @@ GO = go
 all: test potholez
 
 test: test_arena test_bloom test_csv test_fifo test_filez test_hashmap test_linkedlist \
-      test_platform test_pool test_socket test_stringz test_vector
+      test_platform test_pool test_socket test_stringz test_vector \
+      test_thread
 
 bench:
 	python3 perfo/bench.py $(BENCH_ARGS)
@@ -72,6 +73,11 @@ test_vector: build/test_vector
 build/test_vector: tests/test_vector.c dsa/vector.h | build
 	$(CC) $(CFLAGS) tests/test_vector.c -o build/test_vector
 
+# thread/
+test_thread: build/test_thread
+build/test_thread: tests/test_thread.c thread/thread.h util/platform.h | build
+	$(CC) $(CFLAGS) tests/test_thread.c -o build/test_thread -pthread
+
 # C benchmarks
 
 -include $(wildcard build/bench_*.d)
@@ -109,6 +115,10 @@ build/bench_stringz: perfo/c/bench_stringz.c util/stringz.h build/bench_main.o
 build/bench_vector: perfo/c/bench_vector.c dsa/vector.h build/bench_main.o
 	$(CC) $(CFLAGS) $(BENCH_FLAGS) perfo/c/bench_vector.c build/bench_main.o -o build/bench_vector
 
+# thread/
+build/bench_thread: perfo/c/bench_thread.c thread/thread.h build/bench_main.o
+	$(CC) $(CFLAGS) $(BENCH_FLAGS) perfo/c/bench_thread.c build/bench_main.o -o build/bench_thread -pthread
+
 # C++ benchmarks
 
 build/bench_arena_cpp: perfo/cpp/bench_arena.cpp build/bench_main.o
@@ -135,6 +145,10 @@ build/bench_stringz_cpp: perfo/cpp/bench_stringz.cpp build/bench_main.o
 
 build/bench_vector_cpp: perfo/cpp/bench_vector.cpp build/bench_main.o
 	$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) perfo/cpp/bench_vector.cpp build/bench_main.o -o build/bench_vector_cpp
+
+# thread/
+build/bench_thread_cpp: perfo/cpp/bench_thread.cpp build/bench_main.o
+	$(CXX) $(CXXFLAGS) $(BENCH_FLAGS) perfo/cpp/bench_thread.cpp build/bench_main.o -o build/bench_thread_cpp -pthread
 
 # Go benchmarks
 
