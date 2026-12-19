@@ -9,7 +9,7 @@ GO = go
 all: test potholez
 
 test: test_arena test_bloom test_csv test_fifo test_filez test_hashmap test_linkedlist \
-      test_pool test_socket test_stringz test_vector
+      test_platform test_pool test_socket test_stringz test_vector
 
 bench:
 	python3 perfo/bench.py $(BENCH_ARGS)
@@ -51,6 +51,10 @@ build/test_hashmap: tests/test_hashmap.c dsa/hashmap.h | build
 test_linkedlist: build/test_linkedlist
 build/test_linkedlist: tests/test_linkedlist.c dsa/linkedlist.h dsa/fifo.h | build
 	$(CC) $(CFLAGS) tests/test_linkedlist.c -o build/test_linkedlist
+
+test_platform: build/test_platform
+build/test_platform: tests/test_platform.c util/platform.h | build
+	$(CC) $(CFLAGS) tests/test_platform.c -o build/test_platform
 
 test_pool: build/test_pool
 build/test_pool: tests/test_pool.c util/pool.h dsa/fifo.h | build

@@ -43,6 +43,7 @@ Below is a table showing every header, the approximate lines of code that my ref
 | header | reference LOC | difficulty | reason |
 | --- | --- | --- | --- |
 | `arena.h` | 80 | `trivial` | pointer go up |
+| `platform.h` | 20 | `trivial` | preprocessor shenanigans |
 | `pool.h` | 110 | `easy` | a little bit of pointer maths |
 | `fifo.h` | 130 | `easy` | circular buffer with extra steps |
 | `linkedlist.h` | 250 | `easy` | grandma can do a linked list |
